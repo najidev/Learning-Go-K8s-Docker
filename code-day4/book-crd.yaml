@@ -1,0 +1,35 @@
+apiVersion: apiextensions.k8s.io/v1   # API group for defining CRDs (always this)
+kind: CustomResourceDefinition        # This object is a CRD
+metadata:
+  name: books.fj.io                   # Full name of the CRD = <plural>.<group> if you use demo.k8s.io it will require approval
+
+spec:
+  group: fj.io                        # API group under which our CRD will live
+  names:
+    kind: Book                        # Go-style Kind name (singular, capitalized)
+    plural: books                     # Plural name used in kubectl (kubectl get books)
+    singular: book                    # Singular name (kubectl get book <name>)
+    shortNames:
+    - bk                              # Optional shorthand (kubectl get bk)
+
+  scope: Namespaced                   # Can be Namespaced or Cluster
+                                      # "Namespaced" means each namespace can have its own Books
+
+  versions:
+    - name: v1alpha1                  # Version of our CRD API
+      served: true                    # API server serves this version
+      storage: true                   # This version is used for storing objects in etcd
+
+      schema:                         # Validation schema (OpenAPI v3)
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:                     # Every CR has a "spec" section (desired state)
+              type: object
+              properties:
+                title:                # Field: spec.title
+                  type: string
+                author:               # Field: spec.author
+                  type: string
+                publishedYear:        # Field: spec.publishedYear
+                  type: integer

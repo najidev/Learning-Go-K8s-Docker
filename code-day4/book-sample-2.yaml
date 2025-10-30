@@ -1,0 +1,8 @@
+apiVersion: fj.io/v1alpha1
+kind: Book
+metadata:
+  name: kubernetes-in-action
+spec:
+  title: "Kubernetes in Action"
+  author: "Marko Luksa"
+  publishedYear: 2018

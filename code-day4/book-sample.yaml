@@ -1,0 +1,8 @@
+apiVersion: fj.io/v1alpha1
+kind: Book
+metadata:
+  name: go-programming
+spec:
+  title: "The Go Programming Language"
+  author: "Alan Donovan"
+  publishedYear: 2015
